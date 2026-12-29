@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-12T00:00:00+08:00",
+  "items": [
+    {
+      "version": "C101S_AA00001_XKY_01",
+      "latest": "C101S_AA00001_XKY_02",
+      "url": "https://your-domain.com/ota/C101S_AA00001_XKY_02.bin",
+      "size": 0,
+      "md5": "",
+      "note": ""
+    },
+    {
+      "version": "C101S_AA00001_XKY_02",
+      "latest": "C101S_AA00001_XKY_03",
+      "url": "https://your-domain.com/ota/C101S_AA00001_XKY_03.bin",
+      "size": 0,
+      "md5": "",
+      "note": ""
+    }
+  ],
+  "app": {
+    "version": "2.0.3",
+    "versionCode": 203,
+    "url": "https://your-domain.com/app/ebike-go-2.0.3.apk",
+    "size": 0,
+    "md5": "",
+    "note": ""
+  }
+}
