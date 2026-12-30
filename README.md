@@ -1,6 +1,6 @@
 # ebike_ota_index
 
-OTA 升级索引（`ota-index.json`）发布仓库。
+OTA 升级索引（`ota-index.json`）发布仓库。仓库内只保留本说明文件，索引文件不进仓库。
 
 ## 固定下载地址
 
@@ -15,16 +15,8 @@ https://github.com/senhom-tech/ebike_ota_index/releases/download/index/ota-index
 ## 标准操作流程
 
 1. 确认登录：`gh auth status`（需 senhom-tech 账号，具备 repo 权限；未登录执行 `gh auth login`）
-2. 修改仓库内的 `ota-index.json`（仓库内保留一份，作为可编辑源文件）
-3. 提交并推送：
-
-```powershell
-git add ota-index.json
-git commit -m "update ota-index"
-git push
-```
-
-4. 覆盖发布到 Release：
+2. 在本地修改 `ota-index.json`（仓库内不存放该文件，仅 Release 附件对外提供）
+3. 覆盖发布到 Release：
 
 ```powershell
 gh release upload index ota-index.json --clobber
@@ -36,7 +28,7 @@ gh release upload index ota-index.json --clobber
 gh release create index ota-index.json --title "OTA Index" --notes "OTA 索引"
 ```
 
-5. 验证可下载：`curl.exe -sL -o NUL -w "%{http_code}" https://github.com/senhom-tech/ebike_ota_index/releases/download/index/ota-index.json`，返回 200 即可
+4. 验证可下载：`curl.exe -sL -o NUL -w "%{http_code}" https://github.com/senhom-tech/ebike_ota_index/releases/download/index/ota-index.json`，返回 200 即可
 
 ## 客户端读取注意
 
