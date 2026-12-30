@@ -51,6 +51,7 @@ https://github.com/senhom-tech/ebike_android_apk/releases/download/apk/RideLink.
 
 - 仓库内只保留本 README，索引、安装包、固件等文件一律不进仓库，只通过 Releases 附件分发
 - 修改索引时保持字段结构（version / updatedAt / items / app）不变；改完必须同步覆盖 Release 附件，否则客户端拿到的仍是旧内容
+- 索引内所有 URL（`items[].url`、`app.url`）**必须使用 GitHub 链接**，不得出现 `gitee.com` 地址；Gitee 版索引同理只用 Gitee 链接
 - 未经用户明确要求，不执行 commit/push 之外的破坏性 git 操作
 
 ## 镜像仓库
