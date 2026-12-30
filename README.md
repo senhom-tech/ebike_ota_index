@@ -54,9 +54,39 @@ https://github.com/senhom-tech/ebike_android_apk/releases/download/apk/RideLink.
 - 索引内所有 URL（`items[].url`、`app.url`）**必须使用 GitHub 链接**，不得出现 `gitee.com` 地址；Gitee 版索引同理只用 Gitee 链接
 - 未经用户明确要求，不执行 commit/push 之外的破坏性 git 操作
 
+## Gitee 用 OpenAPI 发布（可选，免网页手工）
+
+Gitee 侧同样可以用 API 上传，需要账号 `senhom-tech` 的私人令牌（`projects` 权限，向项目负责人索取；生成入口 <https://gitee.com/profile/personal_access_tokens>）。
+
+```powershell
+$env:GITEE_TOKEN = "<私人令牌>"
+
+# 1) 验证身份，应返回 login 为 senhom-tech
+curl.exe -s "https://gitee.com/api/v5/user?access_token=$env:GITEE_TOKEN"
+
+# 2) 查发行版数字 id
+curl.exe -s "https://gitee.com/api/v5/repos/senhom-tech/ebike_ota_index/releases?access_token=$env:GITEE_TOKEN"
+
+# 3) 首次创建发行版（tag 固定 index，默认分支 master）
+curl.exe -s -X POST "https://gitee.com/api/v5/repos/senhom-tech/ebike_ota_index/releases" -F "access_token=$env:GITEE_TOKEN" -F "tag_name=index" -F "name=OTA Index" -F "target_commitish=master"
+
+# 4) 列出该发行版附件，取附件 id（当前发行版 id 为 1546430）
+curl.exe -s "https://gitee.com/api/v5/repos/senhom-tech/ebike_ota_index/releases/1546430/attach_files?access_token=$env:GITEE_TOKEN"
+
+# 5) 覆盖发布＝先删旧附件（返回 204），再传同名文件（返回 201），顺序不能反
+curl.exe -s -X DELETE "https://gitee.com/api/v5/repos/senhom-tech/ebike_ota_index/releases/1546430/attach_files/<附件id>?access_token=$env:GITEE_TOKEN"
+curl.exe -s -X POST "https://gitee.com/api/v5/repos/senhom-tech/ebike_ota_index/releases/1546430/attach_files" -F "access_token=$env:GITEE_TOKEN" -F "file=@ota-index.json;filename=ota-index.json"
+```
+
+要点：
+
+- 附件接口只认数字 `release_id`，把 tag 填进路径（如 `/releases/index/attach_files`）会返回 404/500
+- 同名附件**不会覆盖**，会变成两个同名附件，固定地址可能取到新传的那个，所以覆盖发布必须「先删旧附件，再传同名文件」；这一步出错最容易把 GitHub 版索引传到 Gitee，导致固定地址返回跨平台链接
+- 首次创建发行版时 Gitee 会自动附带 `index.zip` / `index.tar.gz` 源码包，属正常现象，不影响固定地址
+
 ## 镜像仓库
 
 - GitHub：<https://github.com/senhom-tech/ebike_ota_index>
 - Gitee：<https://gitee.com/senhom-tech/ebike_ota_index>
 
-两个仓库规则一致，仅下载域名与上传方式不同（GitHub 用 `gh` 命令，Gitee 用网页发行版）。
+两个仓库规则一致，仅下载域名与上传方式不同（GitHub 用 `gh` 命令，Gitee 用网页发行版或上面的 OpenAPI 方式）。
