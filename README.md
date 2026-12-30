@@ -39,6 +39,13 @@ gh release create index ota-index.json --title "OTA Index" --notes "OTA 索引" 
 - `updatedAt`：最后更新时间
 - `items[]`：固件升级表，`version`（当前版本）→ `latest`（目标版本）/ `url` / `size` / `md5` / `note`
 - `app`：Android App 升级信息（`version`、`versionCode`、`url`、`size`、`md5`、`note`）
+  - `app.url` 永远是 Android APK 仓库的固定链接，不带版本号：
+
+```
+https://github.com/senhom-tech/ebike_android_apk/releases/download/apk/RideLink.apk
+```
+
+  - 发布新 APK 时只覆盖 APK 仓库的 Release 附件，`app.url` 不需要改；只需同步 `version`、`versionCode`、`size`、`md5`
 
 ## 约束
 
