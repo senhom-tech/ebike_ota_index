@@ -1,6 +1,6 @@
 # ebike_ota_index
 
-OTA 升级索引（`ota-index.json`）发布仓库。仓库内只保留本说明文件，索引文件不进仓库。
+OTA 升级索引（`ota-index.json`）发布仓库。仓库只对应**一个**部件：`ota-index.json`，下载地址永久不变；仓库内只保留本说明文件，索引文件不进仓库。
 
 ## 下载地址
 
@@ -10,7 +10,7 @@ OTA 升级索引（`ota-index.json`）发布仓库。仓库内只保留本说明
 https://github.com/senhom-tech/ebike_ota_index/releases/download/index/ota-index.json
 ```
 
-- Release tag 固定为 `index`，标题「OTA Index」，附件固定命名 `ota-index.json`
+- Release tag 固定为 `index`，标题「OTA Index」，附件固定命名 `ota-index.json`，地址不含版本号、永久有效
 - 分发只走 Releases 附件，仓库内不存放 `ota-index.json`
 - GitHub Pages 已停用，不提供 `senhom-tech.github.io` 地址
 
@@ -37,7 +37,7 @@ gh release create index ota-index.json --title "OTA Index" --notes "OTA 索引" 
 
 - `version`：索引结构版本
 - `updatedAt`：最后更新时间
-- `items[]`：固件升级表，`version`（当前版本）→ `latest`（目标版本）/ `url` / `size` / `md5` / `note`
+- `items[]`：固件升级表，每个客户/每条固件线各占一个条目，`version`（当前版本）→ `latest`（目标版本）/ `url` / `size` / `md5` / `note`
 - `app`：Android App 升级信息（`version`、`versionCode`、`url`、`size`、`md5`、`note`）
   - `app.url` 永远是 Android APK 仓库的固定链接，不带版本号：
 
