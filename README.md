@@ -2,38 +2,35 @@
 
 OTA 升级索引（`ota-index.json`）发布仓库。仓库内只保留本说明文件，索引文件不进仓库。
 
-## 固定下载地址
+## 下载地址
+
+固定链接（无需登录，始终为最新内容）：
 
 ```
 https://github.com/senhom-tech/ebike_ota_index/releases/download/index/ota-index.json
 ```
 
 - Release tag 固定为 `index`，标题「OTA Index」，附件固定命名 `ota-index.json`
-- 无需登录即可下载，始终为最新内容
-- 分发只走 Releases 附件；GitHub Pages 已停用，不再提供 `senhom-tech.github.io` 地址
+- 分发只走 Releases 附件，仓库内不存放 `ota-index.json`
+- GitHub Pages 已停用，不提供 `senhom-tech.github.io` 地址
 
-## 标准操作流程
+## 发布流程
 
-1. 确认登录：`gh auth status`（需 senhom-tech 账号，具备 repo 权限；未登录执行 `gh auth login`）
-2. 在本地修改 `ota-index.json`（仓库内不存放该文件，仅 Release 附件对外提供）
-3. 覆盖发布到 Release：
-
-```powershell
-gh release upload index ota-index.json --clobber
-```
-
-   首次创建（release 尚不存在时执行一次）：
+1. 在本地修改 `ota-index.json`
+2. 覆盖 Release 附件（发行版与 tag 不删除；发行版不存在时执行首次创建）：
 
 ```powershell
-gh release create index ota-index.json --title "OTA Index" --notes "OTA 索引"
+gh auth status                                                                   # 需 senhom-tech 账号且具备 repo 权限
+gh release upload index ota-index.json --clobber                                 # 覆盖附件
+gh release create index ota-index.json --title "OTA Index" --notes "OTA 索引"    # 仅首次
 ```
 
-4. 验证可下载：`curl.exe -sL -o NUL -w "%{http_code}" https://github.com/senhom-tech/ebike_ota_index/releases/download/index/ota-index.json`，返回 200 即可
+3. 验证：`curl.exe -sL -o NUL -w "%{http_code}" https://github.com/senhom-tech/ebike_ota_index/releases/download/index/ota-index.json`，返回 200 即可
 
 ## 客户端读取注意
 
-- 该地址返回 302 跳转到 CDN，客户端必须允许跟随重定向
-- 响应带 `Content-Disposition: attachment` 且 `Content-Type` 为 `application/json`/`application/octet-stream`，按字节读入后自行 JSON 解析，不要依赖 Content-Type
+- 该地址返回跳转到 CDN，客户端必须允许跟随重定向
+- 响应带 `Content-Disposition: attachment`，`Content-Type` 不可靠，应按字节读入后自行 JSON 解析
 - CDN 有缓存，刚发布后短时间内可能仍拿到旧内容
 
 ## 字段约定
@@ -45,5 +42,13 @@ gh release create index ota-index.json --title "OTA Index" --notes "OTA 索引"
 
 ## 约束
 
-- 未经用户明确要求，不执行 commit/push 之外的破坏性 git 操作。
-- 保持 ota-index.json 字段结构（version / updatedAt / items / app）不变，除非用户要求变更。
+- 仓库内只保留本 README，索引、安装包、固件等文件一律不进仓库，只通过 Releases 附件分发
+- 修改索引时保持字段结构（version / updatedAt / items / app）不变；改完必须同步覆盖 Release 附件，否则客户端拿到的仍是旧内容
+- 未经用户明确要求，不执行 commit/push 之外的破坏性 git 操作
+
+## 镜像仓库
+
+- GitHub：<https://github.com/senhom-tech/ebike_ota_index>
+- Gitee：<https://gitee.com/senhom-tech/ebike_ota_index>
+
+两个仓库规则一致，仅下载域名与上传方式不同（GitHub 用 `gh` 命令，Gitee 用网页发行版）。
